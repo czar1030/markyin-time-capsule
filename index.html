@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4b1f2b" />
+    <title>Mark印 · 写给十年后的自己</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="assets/vendor/lucide.js"></script>
+  </head>
+  <body>
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Mark印时间胶囊首页"><span class="brand-mark">M</span><span class="brand-name">Mark印</span><span class="brand-divider"></span><span class="brand-sub">PRIVATE MEMORY SYSTEM</span></a>
+      <nav class="main-nav" aria-label="页面导航"><button class="nav-link nav-button active" id="openManual" type="button">说明</button></nav>
+      <div class="topbar-meta"><span class="private-pill" id="visibilityBadge"><i data-lucide="lock-keyhole"></i>仅本人可见</span><span class="save-state"><span class="state-dot"></span><span id="saveStateText">草稿未保存</span></span><button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换主题"><i data-lucide="moon"></i><span>深色</span></button></div>
+    </header>
+
+    <main id="top" class="site-shell">
+      <section class="hero" aria-labelledby="conversationTitle">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-pulse"></span> MARK印 / PRIVATE MEMORY SYSTEM</div><h1 id="conversationTitle">写给十年后的自己<span class="title-caret">_</span></h1><p class="hero-lede">把今天的你，交给 <span id="heroOpenYear">----</span> 年的你。<br />不需要写得漂亮，只需要真实。</p><div class="hero-actions"><a class="button button-primary" href="#record"><i data-lucide="arrow-down-right"></i>开始记录</a></div></div>
+        <div class="year-display" aria-label="十年后开启"><div class="year-orbit orbit-one"></div><div class="year-orbit orbit-two"></div><span class="year-number" id="yearNumber">----</span><span class="year-caption">OPEN AFTER 10 YEARS</span><span class="year-code">CAPSULE / 10Y / 001</span></div>
+      </section>
+
+      <section class="mission-strip" aria-label="胶囊状态"><div><span class="strip-label">TODAY</span><strong id="todayDate">----.--.--</strong></div><i data-lucide="arrow-right"></i><div><span class="strip-label">OPEN DATE</span><strong id="openDateTop">----.--.--</strong></div><div class="strip-status"><span class="status-light"></span><span id="privacyStatus">PRIVATE BY DEFAULT</span></div><div class="strip-nfc"><i data-lucide="radio-tower"></i><span>NFC READY</span></div></section>
+
+      <div class="workflow" id="workflow" data-workflow-step="1">
+        <div class="workflow-progress" aria-label="时间胶囊流程">
+          <div class="workflow-step active" data-workflow-step="1"><span>01</span><strong>先聊</strong></div>
+          <div class="workflow-connector" aria-hidden="true"></div>
+          <div class="workflow-step" data-workflow-step="2"><span>02</span><strong>再整理</strong></div>
+          <div class="workflow-connector" aria-hidden="true"></div>
+          <div class="workflow-step" data-workflow-step="3"><span>03</span><strong>呈现卡片</strong></div>
+        </div>
+
+      <section id="record" class="product-section record-section">
+        <div class="section-rail"><span class="section-index">01</span><div><span class="section-kicker">LISTENING SESSION</span><h2>先听见你，再写下你</h2><p>5 个开放问题 · 最多 03:00 · 你的重点会被保留</p></div></div>
+        <div class="record-layout">
+          <div class="conversation-zone glass-panel">
+            <div class="zone-head"><div><span class="live-label"><span></span> LIVE SESSION</span><h3>Mark印陪聊员</h3><p>我会听你说完，再帮你整理。</p></div><button class="chat-reset" id="chatReset" type="button" title="重新开始对话" aria-label="重新开始对话"><i data-lucide="refresh-cw"></i><span>重新开始</span></button></div>
+            <div class="timer-row"><div class="timer-wrap" aria-label="三分钟记录计时器"><div class="timer-ring"><span id="timerDisplay">03:00</span><small>10Y</small></div></div><div class="timer-copy"><span class="timer-label">SESSION WINDOW</span><strong>最多 03:00</strong><span>你可以随时暂停或提前结束</span></div><div class="timer-actions"><button class="button button-primary button-small" id="timerToggle"><i data-lucide="play"></i><span>开始记录</span></button><button class="icon-button" id="timerReset" title="重置计时器" aria-label="重置计时器"><i data-lucide="rotate-ccw"></i></button><button class="button button-quiet button-small finish-button" id="finishConversation" type="button"><i data-lucide="check-check"></i><span>结束并整理</span></button></div></div>
+            <div class="question-track" id="conversationSteps" aria-label="整理进度"><div class="track-line"><span></span></div><div class="track-item active" data-step="0"><b>01</b><span>此刻</span></div><div class="track-item" data-step="1"><b>02</b><span>原因</span></div><div class="track-item" data-step="2"><b>03</b><span>印象</span></div><div class="track-item" data-step="3"><b>04</b><span>力量</span></div><div class="track-item" data-step="4"><b>05</b><span>细节</span></div></div>
+            <div class="chat-shell">
+              <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="message assistant-message"><div class="message-avatar">M</div><div><p>你好呀，我是 Mark印。你是想给十年后的自己留下些什么？我们来聊聊。你不用组织得很完美，想到什么就说什么。</p><time>准备好了 · 最多 3 分钟</time></div></div><button class="prompt-note" id="promptNote" type="button" aria-expanded="false"><i data-lucide="info"></i><span>你的回答会被整理成一段总结</span><i class="prompt-chevron" data-lucide="chevron-down"></i></button><div class="prompt-disclosure" id="promptDisclosure">我会提炼你的核心意思，不把问题原文逐条搬进正文。保存前，你仍可以修改并确认可见范围。</div></div>
+              <div class="quick-prompts" aria-label="快速提示"><button data-prompt="最近反复想起的一件事是">最近反复想起</button><button data-prompt="我想守住的一件事是">想守住的事</button><button data-prompt="十年后我希望自己还记得">给未来的提醒</button></div>
+              <form class="chat-composer" id="chatForm"><textarea id="chatInput" rows="2" placeholder="在这里回复 Mark印，想到什么说什么"></textarea><button class="send-button" type="submit" title="发送" aria-label="发送"><i data-lucide="arrow-up"></i></button></form>
+            </div>
+            <div class="privacy-note"><i data-lucide="shield-check"></i><span>内容默认只对你可见。公开分享前，会再次征得你的同意。</span></div>
+          </div>
+          <aside class="session-aside"><div class="aside-quote"><span class="quote-mark">“</span><p>你不必先变得很好，才值得被好好听见。</p><span class="quote-meta">MARK印 / A NOTE FOR TODAY</span></div></aside>
+        </div>
+      </section>
+
+      <section id="capsule" class="product-section capsule-section">
+        <div class="section-rail"><span class="section-index" id="capsuleSectionIndex">02</span><div><span class="section-kicker" id="capsuleSectionKicker">CAPSULE BUILDER</span><h2 id="capsuleHeading">把这一刻封存成一张卡</h2><p id="capsuleDescription">编辑你的总结，配一张图，再决定什么时候打开。</p></div><span class="builder-code"><span id="builderVisibilityLabel">PRIVATE</span> / NFC / <span id="builderOpenYear">----</span></span></div>
+        <div class="capsule-layout">
+          <div class="capsule-editor glass-panel"><div class="editor-top"><span class="live-label"><span></span> DRAFT EDITOR</span><span class="word-count"><strong id="charCount">0</strong> / 500</span></div><div class="field-group"><label for="letterTitle">卡片标题</label><input id="letterTitle" value="给十年后的我" maxlength="40" /></div><div class="field-group letter-field"><div class="label-row"><label for="letterBody">时间胶囊正文</label><button type="button" class="text-button" id="restoreSample"><i data-lucide="wand-sparkles"></i>查看示例</button></div><textarea id="letterBody" maxlength="500" placeholder="你的回答会汇聚成一段总结……"></textarea><div class="field-foot"><span><i data-lucide="pen-line"></i> 保留你的语气</span><span id="bodyHint">还没有内容</span></div></div><div class="field-group image-field"><div class="label-row"><label>选择一张陪伴你的图</label><span class="field-meta">4 EMOTIONAL WORLDS</span></div><div class="theme-options" id="themeOptions"><button class="theme-option" data-theme="career" type="button"><span class="theme-thumb theme-career"><img class="theme-thumb-art" src="assets/time-capsule-cards/upward-growth.svg" alt="" aria-hidden="true" /></span><span class="theme-option-copy"><strong>向上生长</strong><small>事业 · 理想 · 成就</small></span><i data-lucide="check"></i></button><button class="theme-option" data-theme="joy" type="button"><span class="theme-thumb theme-joy"><img class="theme-thumb-art" src="assets/time-capsule-cards/bright-daily.svg" alt="" aria-hidden="true" /></span><span class="theme-option-copy"><strong>明亮日常</strong><small>快乐 · 松弛 · 欢聚</small></span><i data-lucide="check"></i></button><button class="theme-option active" data-theme="steady" type="button"><span class="theme-thumb theme-steady"><img class="theme-thumb-art" src="assets/time-capsule-cards/steady-together.svg" alt="" aria-hidden="true" /></span><span class="theme-option-copy"><strong>安稳相守</strong><small>平淡 · 家 · 长久</small></span><i data-lucide="check"></i></button><button class="theme-option" data-theme="explore" type="button"><span class="theme-thumb theme-explore"><img class="theme-thumb-art" src="assets/time-capsule-cards/far-exploration.svg" alt="" aria-hidden="true" /></span><span class="theme-option-copy"><strong>远方探索</strong><small>自由 · 好奇 · 出发</small></span><i data-lucide="check"></i></button></div><p class="theme-match-note" id="themeMatchNote"><i data-lucide="sparkles"></i><span>写下正文后，我会为你推荐最贴合的陪伴图。</span></p></div><div class="date-row"><div class="date-icon"><i data-lucide="calendar-days"></i></div><div><span class="field-meta">OPEN DATE</span><strong id="openDate">---- 年 -- 月 -- 日</strong><span>可由你提前打开</span></div></div></div>
+          <div class="preview-zone"><div class="preview-label"><span>YOUR CAPSULE</span><span class="preview-live"><span></span> SYNCED</span></div><div class="card-preview" id="cardPreview"><div class="preview-image theme-steady" id="previewImage"><div class="visual-scenes" aria-hidden="true"><div class="visual-scene scene-career-art"><img class="scene-illustration" src="assets/time-capsule-cards/upward-growth.svg" alt="" /></div><div class="visual-scene scene-joy-art"><img class="scene-illustration" src="assets/time-capsule-cards/bright-daily.svg" alt="" /></div><div class="visual-scene scene-steady-art"><img class="scene-illustration" src="assets/time-capsule-cards/steady-together.svg" alt="" /></div><div class="visual-scene scene-explore-art"><img class="scene-illustration" src="assets/time-capsule-cards/far-exploration.svg" alt="" /></div></div><div class="image-caption"><span>MARK印</span><span>·</span><span id="previewOpenYear">----</span></div><div class="image-corner">10Y</div></div><div class="preview-paper"><div class="preview-paper-top"><span>TIME CAPSULE / 001</span><span class="preview-lock" id="previewLock"><i data-lucide="lock"></i> PRIVATE</span></div><h3 id="previewTitle">给十年后的我</h3><p id="previewBody">你的总结会显示在这里，确认后才会写入 NFC 页面。</p><div class="preview-sign"><span>写于 <span id="writtenDate">----.--.--</span></span><span class="preview-mark"><i data-lucide="bookmark"></i></span></div></div><div class="nfc-stamp"><i data-lucide="radio-tower"></i><span>NFC READY</span></div></div><div class="preview-url"><div><span class="url-label" id="pageVisibilityLabel">PRIVATE PAGE</span><strong id="pageUrl">markyin.local/capsule/7F3K9A</strong></div><button class="icon-button copy-button" id="copyUrl" title="复制页面地址" aria-label="复制页面地址"><i data-lucide="copy"></i></button></div><div class="preview-tip"><i data-lucide="radio-tower"></i><span>写入 NFC 后，靠近手机即可打开。</span></div></div>
+        </div>
+        <div class="confirmation-bar">
+          <div class="visibility-panel" id="visibilityPanel">
+            <div class="visibility-heading">
+              <div><span class="field-meta">CONTENT VISIBILITY</span><strong>内容可见范围</strong></div>
+              <span id="visibilityHint">内容只对你可见，公开前仍需再次确认。</span>
+            </div>
+            <div class="visibility-options">
+              <label class="visibility-option active" data-visibility="private">
+                <input type="radio" name="visibility" value="private" checked />
+                <span class="visibility-option-mark"><i data-lucide="lock-keyhole"></i></span>
+                <span><strong>仅本人可见</strong><small>默认保存，只有你可以打开。</small></span>
+              </label>
+              <label class="visibility-option" data-visibility="public">
+                <input type="radio" name="visibility" value="public" />
+                <span class="visibility-option-mark"><i data-lucide="globe-2"></i></span>
+                <span><strong>可公开</strong><small>确认后，持有页面地址的人可以查看。</small></span>
+              </label>
+            </div>
+            <label class="ownership-check"><input id="confirmOwnership" type="checkbox" /><span class="custom-checkbox"><i data-lucide="check"></i></span><span>我确认文字属于我，并同意按以上范围保存</span></label>
+          </div>
+          <div class="confirmation-actions">
+            <button class="button button-quiet record-back" id="recordBack" type="button"><i data-lucide="arrow-left"></i>返回先聊</button>
+            <button class="button button-quiet capsule-back" id="capsuleBack" type="button"><i data-lucide="arrow-left"></i>返回修改</button>
+            <button class="button button-primary capsule-next" id="capsuleNext" type="button"><i data-lucide="arrow-right"></i>下一步</button>
+            <button class="button button-quiet" id="previewPage" type="button"><i data-lucide="external-link"></i>预览页面</button>
+            <button class="button button-save" id="saveCapsule" disabled><i data-lucide="bookmark-check"></i>确认并保存</button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status"><i data-lucide="check-circle-2"></i><span></span></div>
+    <dialog class="page-dialog manual-dialog" id="manualDialog"><div class="dialog-head"><div><span class="dialog-kicker">HOW IT WORKS</span><h2>把今天交给十年后的你</h2></div><button class="icon-button" id="closeManual" title="关闭说明" aria-label="关闭说明"><i data-lucide="x"></i></button></div><div class="manual-dialog-body"><div class="manual-step"><span>01</span><div><strong>先聊</strong><p>回答 5 个开放问题，把此刻的想法、愿望和细节慢慢说出来。</p></div></div><div class="manual-step"><span>02</span><div><strong>再整理</strong><p>Mark印会听懂你的重点，浓缩成一段贴合你原意的时间胶囊正文。</p></div></div><div class="manual-step"><span>03</span><div><strong>最后确认</strong><p>你可以修改标题、正文和陪伴图，确认内容属于你，再选择仅本人可见或可公开。</p></div></div><div class="manual-step"><span>04</span><div><strong>发送</strong><p>确认保存后，这份心意会在十年后的约定日期，准时回到你手中。</p></div></div></div><div class="manual-dialog-foot"><i data-lucide="lock-keyhole"></i><span>内容默认只对你可见，公开前会再次征得你的同意。</span></div></dialog>
+    <dialog class="page-dialog" id="pageDialog"><div class="dialog-head"><div><span class="dialog-kicker">NFC 页面预览</span><h2 id="dialogTitle">给十年后的我</h2></div><button class="icon-button" id="closeDialog" title="关闭预览" aria-label="关闭预览"><i data-lucide="x"></i></button></div><div class="dialog-content"><div class="dialog-cover theme-steady" id="dialogCover"><div class="visual-scenes" aria-hidden="true"><div class="visual-scene scene-career-art"><img class="scene-illustration" src="assets/time-capsule-cards/upward-growth.svg" alt="" /></div><div class="visual-scene scene-joy-art"><img class="scene-illustration" src="assets/time-capsule-cards/bright-daily.svg" alt="" /></div><div class="visual-scene scene-steady-art"><img class="scene-illustration" src="assets/time-capsule-cards/steady-together.svg" alt="" /></div><div class="visual-scene scene-explore-art"><img class="scene-illustration" src="assets/time-capsule-cards/far-exploration.svg" alt="" /></div></div></div><p id="dialogBody"></p><div class="dialog-meta"><span id="dialogVisibility"><i data-lucide="lock-keyhole"></i>仅本人可见</span><span><i data-lucide="calendar-clock"></i><span id="dialogOpenDate">---- 年 -- 月 -- 日</span>开启</span></div></div><div class="dialog-foot"><span><i data-lucide="radio-tower"></i> 可写入 NFC 卡</span><button class="button button-primary" id="dialogDone">返回编辑</button></div></dialog>
+    <svg class="art-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="careerArtworkLegacy" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="careerBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#170f24" /><stop offset=".48" stop-color="#4a122b" /><stop offset="1" stop-color="#0d2434" /></linearGradient>
+            <linearGradient id="careerGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b0" /><stop offset=".45" stop-color="#d89c3e" /><stop offset="1" stop-color="#75451e" /></linearGradient>
+            <linearGradient id="careerRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b63850" /><stop offset="1" stop-color="#4d0e26" /></linearGradient>
+            <radialGradient id="careerHalo"><stop stop-color="#ffdf8a" stop-opacity=".45" /><stop offset="1" stop-color="#ffdf8a" stop-opacity="0" /></radialGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#careerBg)" />
+          <ellipse cx="300" cy="166" rx="230" ry="190" fill="url(#careerHalo)" opacity=".34" />
+          <g fill="none" stroke="url(#careerGold)" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="15" y="15" width="570" height="330" rx="14" stroke-width="4" />
+            <rect x="27" y="27" width="546" height="306" rx="10" stroke-width="1.2" opacity=".7" />
+            <path d="M48 106 C18 75 30 45 69 53 C38 26 83 22 101 54 C98 21 132 31 131 70 C156 42 174 75 146 101 C112 130 83 133 48 106Z" fill="#a76f2b" fill-opacity=".42" stroke-width="1.5" />
+            <path d="M552 106 C582 75 570 45 531 53 C562 26 517 22 499 54 C502 21 468 31 469 70 C444 42 426 75 454 101 C488 130 517 133 552 106Z" fill="#a76f2b" fill-opacity=".42" stroke-width="1.5" />
+            <path d="M50 239 C22 268 36 305 72 296 C49 326 96 328 107 294 C110 327 143 313 132 278 C157 300 173 270 146 244 C115 217 82 215 50 239Z" fill="#9d5d27" fill-opacity=".38" stroke-width="1.5" />
+            <path d="M550 239 C578 268 564 305 528 296 C551 326 504 328 493 294 C490 327 457 313 468 278 C443 300 427 270 454 244 C485 217 518 215 550 239Z" fill="#9d5d27" fill-opacity=".38" stroke-width="1.5" />
+            <path d="M86 65 C110 89 121 108 114 132 M514 65 C490 89 479 108 486 132 M87 295 C110 272 122 252 114 231 M513 295 C490 272 478 252 486 231" stroke-width="2" opacity=".8" />
+          </g>
+          <g fill="none" stroke="url(#careerGold)" stroke-width="6" stroke-linecap="round" opacity=".9">
+            <path d="M181 87 L392 302" /><path d="M419 87 L208 302" />
+          </g>
+          <g fill="#b67a2b" stroke="#f2d287" stroke-width="2" opacity=".9">
+            <path d="M272 160 C237 145 205 113 169 102 C194 131 207 160 241 184 L275 176Z" />
+            <path d="M328 160 C363 145 395 113 431 102 C406 131 393 160 359 184 L325 176Z" />
+            <path d="M245 169 C216 159 181 148 147 151 C180 168 204 184 237 194Z" />
+            <path d="M355 169 C384 159 419 148 453 151 C420 168 396 184 363 194Z" />
+          </g>
+          <g fill="#f1d184" stroke="#8e5a24" stroke-width="1.5">
+            <circle cx="300" cy="142" r="13" /><path d="M289 144 L273 154 L291 157 L300 168 L309 157 L327 154 L311 144Z" />
+            <path d="M291 136 L280 127 L292 131Z" /><path d="M309 136 L320 127 L308 131Z" />
+          </g>
+          <g fill="#271b2d" stroke="url(#careerGold)" stroke-width="2">
+            <path d="M177 318 C190 255 211 204 238 163 L362 163 C389 204 410 255 423 318Z" />
+            <path d="M218 161 L382 161 L360 295 L240 295Z" fill="#54112d" />
+          </g>
+          <g stroke="url(#careerGold)" stroke-width="2.4" fill="none">
+            <path d="M215 164 C236 135 261 118 300 114 C339 118 364 135 385 164" />
+            <path d="M235 298 L235 323 M365 298 L365 323" />
+          </g>
+          <path d="M223 176 L377 176 L360 283 Q300 325 240 283Z" fill="url(#careerRed)" stroke="url(#careerGold)" stroke-width="5" />
+          <path d="M236 190 Q300 150 364 190 Q345 209 300 209 Q255 209 236 190Z" fill="#7d1733" stroke="#edc66f" stroke-width="1.4" />
+          <g fill="#f3d78b" stroke="#8f5d23" stroke-width="1.3" transform="translate(300 218)">
+            <path d="M-58 11 Q-33 -7 -11 7 Q12 -14 34 4 Q57 -2 63 17 Q45 22 31 19 Q17 35 0 24 Q-21 38 -33 21 Q-46 25 -58 11Z" />
+            <circle cx="-29" cy="3" r="7" /><circle cx="29" cy="3" r="7" />
+            <path d="M-3 -2 L8 20 L-2 29 L-13 20Z" />
+            <path d="M-42 30 Q0 47 42 30" fill="none" stroke="#fff1b0" stroke-width="2" />
+          </g>
+          <g fill="url(#careerGold)" stroke="#5c351c" stroke-width="1.8">
+            <path d="M263 118 L272 76 L286 96 L300 63 L314 96 L330 76 L337 118Z" />
+            <circle cx="272" cy="76" r="5" fill="#9b1d3e" /><circle cx="300" cy="63" r="5" fill="#153b4c" /><circle cx="330" cy="76" r="5" fill="#9b1d3e" />
+            <path d="M256 112 Q300 97 344 112 L337 128 Q300 140 263 128Z" />
+          </g>
+          <g fill="url(#careerGold)" stroke="#5c351c" stroke-width="1.6">
+            <path d="M128 294 L145 280 L164 294 L153 308Z" /><path d="M472 294 L455 280 L436 294 L447 308Z" />
+            <path d="M137 280 L154 228 L162 280" /><path d="M463 280 L446 228 L438 280" />
+            <circle cx="145" cy="222" r="7" fill="#9b1d3e" /><circle cx="455" cy="222" r="7" fill="#153b4c" />
+          </g>
+          <g fill="#f1c96e" opacity=".9"><circle cx="72" cy="177" r="3" /><circle cx="535" cy="177" r="3" /><circle cx="100" cy="188" r="2" /><circle cx="500" cy="188" r="2" /></g>
+          <path d="M204 326 Q300 304 396 326 L384 343 L216 343Z" fill="#a16b2b" stroke="#f0cd78" stroke-width="2" />
+          <text x="300" y="338" text-anchor="middle" fill="#fff0b1" font-size="12" font-family="Georgia,serif" letter-spacing="4">RISE WITH PURPOSE</text>
+        </symbol>
+
+        <symbol id="joyArtworkLegacy" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="joyBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a93e55" /><stop offset=".48" stop-color="#ef805e" /><stop offset="1" stop-color="#f3c36f" /></linearGradient>
+            <linearGradient id="beerGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0ac" /><stop offset=".4" stop-color="#e8a53b" /><stop offset="1" stop-color="#9b4e28" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#joyBg)" />
+          <path d="M0 72 Q60 24 120 72 T240 72 T360 72 T480 72 T600 72" fill="none" stroke="#ffe4a0" stroke-width="4" />
+          <g fill="#fff0ad" stroke="#9c4c3c" stroke-width="2"><path d="M50 73 L78 98 L106 73Z" /><path d="M176 73 L204 98 L232 73Z" /><path d="M302 73 L330 98 L358 73Z" /><path d="M428 73 L456 98 L484 73Z" /><path d="M554 73 L582 98 L600 80 L600 73Z" /></g>
+          <g fill="#fff3c5"><circle cx="84" cy="37" r="5" /><circle cx="157" cy="52" r="3" /><circle cx="438" cy="39" r="4" /><circle cx="510" cy="54" r="3" /></g>
+          <path d="M0 297 Q150 270 300 297 T600 297 L600 360 L0 360Z" fill="#793d3e" opacity=".78" />
+          <g stroke="#6f3837" stroke-width="9" stroke-linecap="round" opacity=".85"><path d="M85 318 L58 350" /><path d="M515 318 L542 350" /></g>
+          <g stroke="#6b3136" stroke-width="4" fill="url(#beerGold)">
+            <path d="M157 140 L250 140 L239 268 Q204 287 169 268Z" />
+            <path d="M350 140 L443 140 L431 268 Q396 287 362 268Z" />
+            <path d="M250 171 Q290 161 350 171" fill="none" stroke="#ffeeb2" stroke-width="8" />
+            <path d="M157 169 Q131 159 130 193 Q131 224 161 217" fill="none" stroke="#ffeeb2" stroke-width="12" />
+            <path d="M443 169 Q469 159 470 193 Q469 224 439 217" fill="none" stroke="#ffeeb2" stroke-width="12" />
+          </g>
+          <g fill="#fff5cf" stroke="#c06c36" stroke-width="2"><path d="M150 142 Q160 113 181 128 Q206 98 230 128 Q249 107 258 143Z" /><path d="M342 143 Q351 108 370 128 Q395 99 418 128 Q438 111 450 142Z" /></g>
+          <g fill="#fff2bb" opacity=".85"><circle cx="188" cy="171" r="5" /><circle cx="216" cy="198" r="3" /><circle cx="389" cy="177" r="4" /><circle cx="414" cy="211" r="3" /></g>
+          <path d="M281 130 L300 112 L319 130 L300 150Z" fill="#fff0ac" stroke="#b95f48" stroke-width="3" />
+          <g fill="#63333b" opacity=".75"><circle cx="79" cy="255" r="22" /><circle cx="111" cy="263" r="17" /><circle cx="493" cy="260" r="21" /><circle cx="528" cy="253" r="16" /></g>
+          <g fill="#ffd987"><path d="M78 113 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" /><path d="M509 139 l5 11 12 2-9 8 2 12-10-6-11 6 2-12-9-8 12-2Z" /><path d="M99 183 l5 11 12 2-9 8 2 12-10-6-11 6 2-12-9-8 12-2Z" /></g>
+          <text x="300" y="331" text-anchor="middle" fill="#fff1bd" font-size="12" font-family="Georgia,serif" letter-spacing="4">GOOD DAYS TOGETHER</text>
+        </symbol>
+
+        <symbol id="steadyArtworkLegacy" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="steadyBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b783" /><stop offset=".54" stop-color="#f0dfc2" /><stop offset="1" stop-color="#759a87" /></linearGradient>
+            <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4da" /><stop offset="1" stop-color="#c38757" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#steadyBg)" />
+          <rect x="52" y="40" width="252" height="185" rx="9" fill="#9dc4bc" stroke="#735b49" stroke-width="7" />
+          <rect x="70" y="58" width="216" height="149" fill="#b9d9d1" />
+          <path d="M178 58 V207 M70 133 H286" stroke="#eee1bd" stroke-width="7" />
+          <circle cx="242" cy="93" r="31" fill="#f5d48b" opacity=".9" />
+          <path d="M70 207 Q155 156 286 207" fill="#7ea99b" opacity=".75" />
+          <path d="M44 40 Q16 128 44 234 M312 40 Q340 128 312 234" fill="none" stroke="#a56d55" stroke-width="18" opacity=".72" />
+          <path d="M0 272 H600" stroke="#705946" stroke-width="10" />
+          <path d="M0 286 H600" stroke="#c89a69" stroke-width="4" />
+          <g fill="#6b825c" stroke="#496047" stroke-width="2"><path d="M472 262 Q470 173 502 105 Q532 175 518 262Z" /><path d="M500 241 Q547 163 570 160 Q554 224 512 273Z" /><path d="M453 244 Q422 184 433 148 Q470 195 476 262Z" /></g>
+          <path d="M499 265 L499 292" stroke="#5c4436" stroke-width="8" /><path d="M470 300 Q499 277 528 300 L522 330 H476Z" fill="#a87052" stroke="#604436" stroke-width="4" />
+          <g stroke="#70503c" stroke-width="4" fill="url(#tea)"><path d="M166 226 Q188 202 235 226 L229 269 Q200 282 173 269Z" /><path d="M229 234 Q262 226 257 251 Q254 269 231 261" fill="none" /><ellipse cx="200" cy="225" rx="33" ry="9" fill="#ffecc6" /></g>
+          <path d="M181 201 Q198 174 215 202" fill="none" stroke="#fff3d0" stroke-width="5" opacity=".7" />
+          <g fill="#a87052" stroke="#624737" stroke-width="3"><path d="M335 240 H435 L423 270 H346Z" /><path d="M350 235 Q380 215 411 235 L407 248 H354Z" /><path d="M345 275 H430" /></g>
+          <g fill="#f4dca7" stroke="#806347" stroke-width="3"><path d="M352 198 H411 V232 H352Z" /><path d="M352 198 L382 174 L411 198Z" /></g>
+          <g fill="#6d8e6a"><circle cx="111" cy="313" r="13" /><circle cx="137" cy="306" r="11" /><circle cx="161" cy="314" r="13" /></g>
+          <text x="300" y="333" text-anchor="middle" fill="#fff4d1" font-size="12" font-family="Georgia,serif" letter-spacing="4">A QUIET LIFE, HELD CLOSE</text>
+        </symbol>
+
+        <symbol id="exploreArtworkLegacy" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="exploreBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071422" /><stop offset=".5" stop-color="#153d54" /><stop offset="1" stop-color="#c07168" /></linearGradient>
+            <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#416e7a" /><stop offset="1" stop-color="#0c2434" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#exploreBg)" />
+          <circle cx="452" cy="72" r="36" fill="#f6d995" /><circle cx="466" cy="62" r="36" fill="#122d41" />
+          <g fill="#f2d58f"><circle cx="74" cy="58" r="3" /><circle cx="129" cy="103" r="2" /><circle cx="197" cy="46" r="3" /><circle cx="274" cy="94" r="2" /><circle cx="358" cy="42" r="3" /><circle cx="530" cy="119" r="2" /><circle cx="498" cy="167" r="3" /></g>
+          <path d="M0 218 L112 126 L193 209 L286 103 L403 211 L493 142 L600 228 V360 H0Z" fill="url(#mountain)" stroke="#a1d1ca" stroke-width="2" />
+          <path d="M0 251 L113 174 L184 244 L286 144 L376 241 L493 184 L600 257 V360 H0Z" fill="#0a2637" opacity=".9" />
+          <path d="M286 103 L270 123 L288 117 L302 137 L312 129 L328 153" fill="none" stroke="#e5e3c3" stroke-width="3" opacity=".8" />
+          <path d="M0 302 Q152 268 318 302 T600 292 V360 H0Z" fill="#071a2a" />
+          <path d="M170 297 L198 247 L218 297" fill="#dca46f" stroke="#f3d79a" stroke-width="3" />
+          <circle cx="195" cy="235" r="13" fill="#dca46f" stroke="#f3d79a" stroke-width="3" />
+          <path d="M186 255 L170 286 M203 255 L220 286 M180 265 L211 265" stroke="#e8c88e" stroke-width="7" stroke-linecap="round" />
+          <path d="M218 263 L291 220" stroke="#b68a59" stroke-width="8" stroke-linecap="round" /><path d="M273 214 L313 202" stroke="#d2b070" stroke-width="12" stroke-linecap="round" /><circle cx="316" cy="201" r="15" fill="#e2c589" stroke="#785b43" stroke-width="4" />
+          <path d="M475 250 L532 282 L492 322Z" fill="#c98a65" stroke="#f2c78a" stroke-width="3" /><circle cx="505" cy="288" r="38" fill="none" stroke="#f4d99b" stroke-width="3" opacity=".8" /><path d="M505 253 L513 284 L541 288 L513 295 L505 323 L497 295 L469 288 L497 281Z" fill="#f4d99b" />
+          <path d="M72 286 Q166 263 253 276" fill="none" stroke="#f2d799" stroke-width="2" stroke-dasharray="7 8" />
+          <text x="300" y="335" text-anchor="middle" fill="#e9e8c7" font-size="12" font-family="Georgia,serif" letter-spacing="4">THE WORLD IS STILL OPEN</text>
+        </symbol>
+
+        <symbol id="careerArtwork" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="careerPremiumBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#100d1d" /><stop offset=".55" stop-color="#361328" /><stop offset="1" stop-color="#0b2631" /></linearGradient>
+            <linearGradient id="careerPremiumGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1bd" /><stop offset=".45" stop-color="#d5a24d" /><stop offset="1" stop-color="#70451f" /></linearGradient>
+            <linearGradient id="careerPremiumRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a92e49" /><stop offset="1" stop-color="#4a122a" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#careerPremiumBg)" />
+          <rect x="24" y="24" width="552" height="312" rx="10" fill="none" stroke="url(#careerPremiumGold)" stroke-width="3" />
+          <rect x="36" y="36" width="528" height="288" rx="7" fill="none" stroke="#d7b064" stroke-opacity=".4" />
+          <path d="M82 86 Q44 128 84 174 Q116 196 143 168 Q104 158 101 126 Q104 100 137 87 Q109 68 82 86Z" fill="#8e6429" fill-opacity=".35" stroke="#e5be70" stroke-width="2" />
+          <path d="M518 86 Q556 128 516 174 Q484 196 457 168 Q496 158 499 126 Q496 100 463 87 Q491 68 518 86Z" fill="#8e6429" fill-opacity=".35" stroke="#e5be70" stroke-width="2" />
+          <g fill="#bd8731" stroke="#f1d28b" stroke-width="2" opacity=".9">
+            <path d="M276 164 C235 150 198 116 158 103 C187 133 204 166 246 190 L278 178Z" />
+            <path d="M324 164 C365 150 402 116 442 103 C413 133 396 166 354 190 L322 178Z" />
+            <path d="M244 177 C210 168 173 163 139 170 C176 187 206 197 242 199Z" />
+            <path d="M356 177 C390 168 427 163 461 170 C424 187 394 197 358 199Z" />
+          </g>
+          <g fill="#f6d88d" stroke="#8d5b25" stroke-width="1.5">
+            <circle cx="300" cy="146" r="13" /><path d="M289 148 L274 158 L291 161 L300 173 L309 161 L326 158 L311 148Z" />
+            <path d="M291 140 L280 130 L292 134Z" /><path d="M309 140 L320 130 L308 134Z" />
+          </g>
+          <path d="M300 92 L300 284" stroke="url(#careerPremiumGold)" stroke-width="5" opacity=".55" />
+          <path d="M218 170 L382 170 L360 294 Q300 326 240 294Z" fill="url(#careerPremiumRed)" stroke="url(#careerPremiumGold)" stroke-width="5" />
+          <path d="M236 182 Q300 150 364 182 Q346 204 300 204 Q254 204 236 182Z" fill="#761c36" stroke="#efd184" stroke-width="1.5" />
+          <g fill="#f1d58d" stroke="#805124" stroke-width="1.2" transform="translate(300 226)">
+            <path d="M-56 8 Q-32 -10 -10 4 Q10 -11 31 3 Q52 -5 59 13 Q43 20 28 16 Q14 32 0 22 Q-19 35 -31 19 Q-44 23 -56 8Z" />
+            <circle cx="-28" cy="2" r="7" /><circle cx="28" cy="2" r="7" /><path d="M-2 -3 L8 18 L-2 28 L-12 18Z" />
+          </g>
+          <g fill="url(#careerPremiumGold)" stroke="#5d391c" stroke-width="1.8">
+            <path d="M263 121 L272 81 L286 101 L300 68 L314 101 L328 81 L337 121Z" />
+            <circle cx="272" cy="81" r="5" fill="#9d2343" /><circle cx="300" cy="68" r="5" fill="#173c4d" /><circle cx="328" cy="81" r="5" fill="#9d2343" />
+            <path d="M256 115 Q300 101 344 115 L337 130 Q300 140 263 130Z" />
+          </g>
+          <path d="M186 304 Q300 286 414 304" fill="none" stroke="#f1d18a" stroke-width="2" opacity=".62" />
+        </symbol>
+
+        <symbol id="joyArtwork" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="joyPremiumBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8e3448" /><stop offset=".55" stop-color="#e77a5f" /><stop offset="1" stop-color="#d69b57" /></linearGradient>
+            <linearGradient id="joyPremiumBeer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffeeb0" /><stop offset=".45" stop-color="#e4a43b" /><stop offset="1" stop-color="#8d4328" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#joyPremiumBg)" />
+          <rect x="24" y="24" width="552" height="312" rx="10" fill="none" stroke="#ffe5a1" stroke-opacity=".7" stroke-width="2" />
+          <path d="M70 78 Q180 30 300 78 T530 78" fill="none" stroke="#ffe7a3" stroke-width="3" opacity=".8" />
+          <path d="M111 80 L135 105 L159 80 M273 80 L297 105 L321 80 M435 80 L459 105 L483 80" fill="#fff0b0" stroke="#a34943" stroke-width="2" />
+          <path d="M0 294 Q150 270 300 294 T600 294 V360 H0Z" fill="#69343d" opacity=".7" />
+          <g stroke="#5f3035" stroke-width="4" fill="url(#joyPremiumBeer)">
+            <path d="M165 137 L251 137 L240 264 Q205 280 174 264Z" />
+            <path d="M349 137 L435 137 L426 264 Q395 280 360 264Z" />
+            <path d="M165 172 Q134 161 133 198 Q134 224 165 216" fill="none" stroke="#ffeab1" stroke-width="12" />
+            <path d="M435 172 Q466 161 467 198 Q466 224 435 216" fill="none" stroke="#ffeab1" stroke-width="12" />
+          </g>
+          <path d="M158 140 Q172 109 191 127 Q211 101 231 127 Q247 112 257 142Z" fill="#fff5cf" stroke="#bb673b" stroke-width="2" />
+          <path d="M342 142 Q352 112 369 127 Q391 101 411 127 Q431 111 442 142Z" fill="#fff5cf" stroke="#bb673b" stroke-width="2" />
+          <path d="M278 130 L300 108 L322 130 L300 152Z" fill="#fff1bd" stroke="#a84f43" stroke-width="3" />
+          <circle cx="206" cy="180" r="5" fill="#fff4bd" /><circle cx="394" cy="180" r="5" fill="#fff4bd" />
+          <path d="M163 292 H437" stroke="#f6d58e" stroke-width="2" opacity=".65" />
+        </symbol>
+
+        <symbol id="steadyArtwork" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="steadyPremiumBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8aa7c" /><stop offset=".48" stop-color="#efe0c6" /><stop offset="1" stop-color="#6f9581" /></linearGradient>
+            <linearGradient id="steadyPremiumTea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1d2" /><stop offset="1" stop-color="#bd8158" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#steadyPremiumBg)" />
+          <rect x="24" y="24" width="552" height="312" rx="10" fill="none" stroke="#fff0cf" stroke-opacity=".75" stroke-width="2" />
+          <rect x="66" y="51" width="260" height="174" rx="8" fill="#a8c9c0" stroke="#735b49" stroke-width="6" />
+          <path d="M196 51 V225 M66 138 H326" stroke="#f3e6c8" stroke-width="6" />
+          <circle cx="271" cy="88" r="29" fill="#f5d488" opacity=".88" />
+          <path d="M66 225 Q180 170 326 225" fill="#7ea694" opacity=".78" />
+          <path d="M0 274 H600" stroke="#684e3d" stroke-width="9" /><path d="M0 288 H600" stroke="#c59668" stroke-width="3" />
+          <g fill="#668462" stroke="#4b654f" stroke-width="2"><path d="M472 273 Q472 180 501 119 Q529 182 515 273Z" /><path d="M500 252 Q542 181 564 177 Q551 234 513 282Z" /></g>
+          <path d="M500 269 V300" stroke="#5c4436" stroke-width="7" /><path d="M470 305 Q500 286 530 305 L524 330 H476Z" fill="#a56f51" stroke="#614537" stroke-width="3" />
+          <g stroke="#71503c" stroke-width="4" fill="url(#steadyPremiumTea)"><path d="M174 222 Q199 200 244 222 L238 267 Q207 282 180 267Z" /><path d="M238 231 Q269 224 265 249 Q261 266 240 260" fill="none" /><ellipse cx="209" cy="222" rx="34" ry="9" fill="#ffe9c0" /></g>
+          <path d="M191 199 Q209 174 226 200" fill="none" stroke="#fff4d7" stroke-width="4" opacity=".7" />
+          <path d="M145 289 H275" stroke="#71503c" stroke-width="3" /><path d="M360 253 L431 253 L420 274 H370Z" fill="#a56f51" stroke="#614537" stroke-width="3" />
+        </symbol>
+
+        <symbol id="exploreArtwork" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="explorePremiumBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071522" /><stop offset=".58" stop-color="#173f54" /><stop offset="1" stop-color="#b06f68" /></linearGradient>
+          </defs>
+          <rect width="600" height="360" fill="url(#explorePremiumBg)" />
+          <rect x="24" y="24" width="552" height="312" rx="10" fill="none" stroke="#f2d99b" stroke-opacity=".62" stroke-width="2" />
+          <circle cx="448" cy="78" r="34" fill="#f6d995" /><circle cx="463" cy="67" r="34" fill="#143248" />
+          <g fill="#f1d492"><circle cx="82" cy="67" r="3" /><circle cx="137" cy="108" r="2" /><circle cx="215" cy="51" r="3" /><circle cx="330" cy="80" r="2" /><circle cx="520" cy="119" r="2" /></g>
+          <path d="M0 233 L115 139 L198 219 L300 112 L407 221 L502 153 L600 239 V360 H0Z" fill="#3d6d79" stroke="#b3d4c7" stroke-width="2" />
+          <path d="M0 270 L115 190 L193 260 L300 156 L385 258 L502 199 L600 273 V360 H0Z" fill="#0a2637" opacity=".92" />
+          <path d="M0 307 Q149 278 312 307 T600 302 V360 H0Z" fill="#071a2a" />
+          <path d="M171 302 L198 251 L224 302" fill="#d89a68" stroke="#f0d39a" stroke-width="3" /><circle cx="198" cy="239" r="13" fill="#d89a68" stroke="#f0d39a" stroke-width="3" />
+          <path d="M189 259 L173 291 M207 259 L223 291 M181 269 L215 269" stroke="#e6c487" stroke-width="7" stroke-linecap="round" />
+          <path d="M221 266 L290 222" stroke="#b68a59" stroke-width="8" stroke-linecap="round" /><path d="M275 215 L314 203" stroke="#d3b16e" stroke-width="11" stroke-linecap="round" /><circle cx="318" cy="202" r="14" fill="#e2c589" stroke="#785b43" stroke-width="4" />
+          <circle cx="503" cy="289" r="37" fill="none" stroke="#f4d99b" stroke-width="2" opacity=".8" /><path d="M503 255 L511 284 L539 289 L511 295 L503 323 L495 295 L467 289 L495 282Z" fill="#f4d99b" />
+        </symbol>
+      </defs>
+    </svg>
+    <script src="app.js?v=20261219-cards3"></script>
+  </body>
+</html>

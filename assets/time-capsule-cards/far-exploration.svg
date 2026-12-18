@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">Far exploration</title>
+  <desc id="desc">A solitary traveler with a telescope looks toward moonlit mountains.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17111b"/><stop offset=".55" stop-color="#4a2436"/><stop offset="1" stop-color="#ad6e68"/></linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#765468"/><stop offset="1" stop-color="#211625"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#fff1bb" stop-opacity=".48"/><stop offset="1" stop-color="#fff1bb" stop-opacity="0"/></radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#020b13" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="1200" height="1800" fill="url(#bg)"/>
+  <circle cx="920" cy="300" r="300" fill="url(#moon)"/>
+  <circle cx="904" cy="285" r="90" fill="#f6d995"/><circle cx="940" cy="256" r="90" fill="#3b2033"/>
+  <rect x="48" y="48" width="1104" height="1704" rx="32" fill="none" stroke="#f2d99b" stroke-opacity=".66" stroke-width="7"/>
+  <rect x="76" y="76" width="1048" height="1648" rx="24" fill="none" stroke="#dce6ca" stroke-opacity=".26" stroke-width="2"/>
+  <g fill="#f1d492"><circle cx="158" cy="274" r="9"/><circle cx="250" cy="410" r="6"/><circle cx="376" cy="214" r="8"/><circle cx="532" cy="350" r="5"/><circle cx="1050" cy="488" r="6"/><circle cx="1002" cy="630" r="9"/></g>
+  <path d="M0 930 L226 684 L390 892 L600 612 L814 900 L1006 704 L1200 956 V1800 H0Z" fill="url(#mountain)" stroke="#d4b0ae" stroke-width="7"/>
+  <path d="M0 1040 L226 812 L382 1000 L600 720 L770 990 L1006 826 L1200 1060 V1800 H0Z" fill="#281827" opacity=".94"/>
+  <path d="M0 1320 Q298 1250 624 1322 T1200 1300 V1800 H0Z" fill="#1d1320"/>
+  <path d="M340 1350 L404 1218 L468 1350" fill="#d89a68" stroke="#f0d39a" stroke-width="8"/>
+  <circle cx="404" cy="1187" r="34" fill="#d89a68" stroke="#f0d39a" stroke-width="8"/>
+  <path d="M380 1238 L342 1322 M430 1238 L470 1322 M364 1266 L446 1266" stroke="#e6c487" stroke-width="18" stroke-linecap="round"/>
+  <path d="M466 1258 L636 1146" stroke="#b68a59" stroke-width="20" stroke-linecap="round"/><path d="M598 1130 L696 1098" stroke="#d3b16e" stroke-width="28" stroke-linecap="round"/><circle cx="706" cy="1094" r="34" fill="#e2c589" stroke="#785b43" stroke-width="10"/>
+  <g filter="url(#shadow)"><circle cx="966" cy="1354" r="118" fill="none" stroke="#f4d99b" stroke-width="7" opacity=".84"/><path d="M966 1246 L990 1338 L1082 1354 L990 1370 L966 1462 L942 1370 L850 1354 L942 1338Z" fill="#f4d99b"/></g>
+  <path d="M108 1448 Q274 1398 432 1438" fill="none" stroke="#f2d799" stroke-width="6" stroke-dasharray="18 20"/>
+</svg>

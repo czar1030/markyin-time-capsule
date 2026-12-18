@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">Bright daily life</title>
+  <desc id="desc">Two amber beer glasses meeting in a warm evening celebration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b3348"/><stop offset=".54" stop-color="#e57d61"/><stop offset="1" stop-color="#d09b5b"/></linearGradient>
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffeeb0"/><stop offset=".42" stop-color="#e5a33b"/><stop offset="1" stop-color="#8d4328"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fff2b4" stop-opacity=".55"/><stop offset="1" stop-color="#fff2b4" stop-opacity="0"/></radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#5e2736" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="1200" height="1800" fill="url(#bg)"/>
+  <circle cx="876" cy="398" r="360" fill="url(#sun)"/>
+  <rect x="48" y="48" width="1104" height="1704" rx="32" fill="none" stroke="#ffe5a1" stroke-opacity=".76" stroke-width="7"/>
+  <rect x="76" y="76" width="1048" height="1648" rx="24" fill="none" stroke="#fff0bb" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M146 300 Q310 206 480 300 T814 300 T1142 300" fill="none" stroke="#ffe5a3" stroke-width="8" opacity=".78"/>
+  <g fill="#fff0b0" stroke="#a34943" stroke-width="6"><path d="M212 306 L256 357 L300 306Z"/><path d="M578 306 L622 357 L666 306Z"/><path d="M944 306 L988 357 L1032 306Z"/></g>
+  <path d="M0 1448 Q300 1380 600 1450 T1200 1448 V1800 H0Z" fill="#69343d" opacity=".86"/>
+  <path d="M138 1500 L91 1728 M1062 1500 L1109 1728" stroke="#552b35" stroke-width="20" stroke-linecap="round"/>
+  <g filter="url(#shadow)" stroke="#5f3035" stroke-width="12" fill="url(#beer)">
+    <path d="M320 690 L530 690 L502 1318 Q425 1362 348 1318Z"/>
+    <path d="M670 690 L880 690 L852 1318 Q775 1362 698 1318Z"/>
+    <path d="M320 792 Q243 765 240 858 Q243 940 323 914" fill="none" stroke="#ffeab1" stroke-width="28"/>
+    <path d="M880 792 Q957 765 960 858 Q957 940 877 914" fill="none" stroke="#ffeab1" stroke-width="28"/>
+  </g>
+  <path d="M300 699 Q336 620 386 658 Q430 584 480 658 Q524 613 556 699Z" fill="#fff5cf" stroke="#bb673b" stroke-width="7"/>
+  <path d="M644 699 Q680 613 724 658 Q770 584 820 658 Q864 613 896 699Z" fill="#fff5cf" stroke="#bb673b" stroke-width="7"/>
+  <g fill="#fff4bd"><circle cx="402" cy="850" r="13"/><circle cx="463" cy="1024" r="9"/><circle cx="738" cy="900" r="13"/><circle cx="798" cy="1072" r="9"/></g>
+  <path d="M550 674 L600 624 L650 674 L600 724Z" fill="#fff1bd" stroke="#a84f43" stroke-width="9"/>
+  <path d="M196 1290 Q298 1238 398 1290 M802 1290 Q902 1238 1004 1290" fill="none" stroke="#f8d58d" stroke-width="7" opacity=".62"/>
+  <circle cx="212" cy="520" r="12" fill="#fff0b0"/><circle cx="1040" cy="584" r="9" fill="#fff0b0"/><circle cx="178" cy="730" r="7" fill="#fff0b0"/>
+</svg>

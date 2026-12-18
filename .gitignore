@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor and test output
+.vscode/
+.idea/
+*.log

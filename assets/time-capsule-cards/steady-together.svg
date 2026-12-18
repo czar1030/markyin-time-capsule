@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">Steady together</title>
+  <desc id="desc">A quiet tea table beside a sunlit window, with a book and a plant.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6a778"/><stop offset=".48" stop-color="#efe0c6"/><stop offset="1" stop-color="#6f9581"/></linearGradient>
+    <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1d2"/><stop offset="1" stop-color="#bd8158"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#fff4d2" stop-opacity=".72"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/></radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#604837" flood-opacity=".24"/></filter>
+  </defs>
+  <rect width="1200" height="1800" fill="url(#bg)"/>
+  <circle cx="280" cy="400" r="360" fill="url(#light)"/>
+  <rect x="48" y="48" width="1104" height="1704" rx="32" fill="none" stroke="#fff0cf" stroke-opacity=".8" stroke-width="7"/>
+  <rect x="76" y="76" width="1048" height="1648" rx="24" fill="none" stroke="#fff4d4" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="152" y="250" width="560" height="460" rx="20" fill="#a8c9c0" stroke="#735b49" stroke-width="16"/>
+  <path d="M432 250 V710 M152 480 H712" stroke="#f3e6c8" stroke-width="15"/>
+  <circle cx="575" cy="344" r="76" fill="#f5d488" opacity=".9"/>
+  <path d="M152 710 Q410 540 712 710" fill="#7ea694" opacity=".8"/>
+  <path d="M114 250 Q50 486 114 742 M750 250 Q814 486 750 742" fill="none" stroke="#a56d55" stroke-width="42" opacity=".64"/>
+  <path d="M0 1174 H1200" stroke="#684e3d" stroke-width="28"/><path d="M0 1214 H1200" stroke="#c59668" stroke-width="9"/>
+  <g filter="url(#shadow)" stroke="#71503c" stroke-width="12" fill="url(#tea)">
+    <path d="M316 1012 Q410 926 564 1012 L548 1215 Q440 1270 348 1215Z"/>
+    <path d="M548 1048 Q650 1028 636 1110 Q626 1182 552 1160" fill="none"/>
+    <ellipse cx="440" cy="1012" rx="112" ry="30" fill="#ffe9c0"/>
+  </g>
+  <path d="M382 926 Q438 846 492 928" fill="none" stroke="#fff4d7" stroke-width="14" opacity=".7"/>
+  <path d="M786 1030 L1034 1030 L1002 1130 L818 1130Z" fill="#a56f51" stroke="#614537" stroke-width="12"/>
+  <path d="M812 1008 Q910 942 1008 1008 L996 1054 H824Z" fill="#f0d5a4" stroke="#806347" stroke-width="10"/>
+  <path d="M210 1332 H640" stroke="#71503c" stroke-width="10"/>
+  <g fill="#668462" stroke="#4b654f" stroke-width="8"><path d="M974 1206 Q976 958 1050 794 Q1114 981 1081 1212Z"/><path d="M1030 1160 Q1138 976 1170 972 Q1138 1116 1066 1238Z"/><path d="M936 1150 Q850 997 874 898 Q962 1016 980 1216Z"/></g>
+  <path d="M1038 1194 V1320" stroke="#5c4436" stroke-width="28"/><path d="M930 1322 Q1038 1250 1146 1322 L1124 1420 H952Z" fill="#a56f51" stroke="#614537" stroke-width="12"/>
+  <path d="M758 1288 L1010 1288" stroke="#d6b174" stroke-width="9" opacity=".56"/>
+</svg>

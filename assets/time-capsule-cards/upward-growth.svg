@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">Upward growth</title>
+  <desc id="desc">A restrained royal crest with a crowned figure, eagle wings, shield and sword.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#100d1c"/><stop offset=".52" stop-color="#3d1229"/><stop offset="1" stop-color="#0a2633"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset=".46" stop-color="#d5a24d"/><stop offset="1" stop-color="#70451f"/></linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ba3a52"/><stop offset="1" stop-color="#4d102a"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#f5d889" stop-opacity=".35"/><stop offset="1" stop-color="#f5d889" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000" flood-opacity=".42"/></filter>
+  </defs>
+  <rect width="1200" height="1800" fill="url(#bg)"/>
+  <ellipse cx="600" cy="760" rx="500" ry="620" fill="url(#halo)"/>
+  <rect x="48" y="48" width="1104" height="1704" rx="32" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <rect x="76" y="76" width="1048" height="1648" rx="24" fill="none" stroke="#f5d98e" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M196 332 C92 418 116 572 258 652 C205 551 232 444 365 365 C307 286 244 280 196 332Z" fill="#9b6b2c" fill-opacity=".3" stroke="#e9c675" stroke-width="6"/>
+  <path d="M1004 332 C1108 418 1084 572 942 652 C995 551 968 444 835 365 C893 286 956 280 1004 332Z" fill="#9b6b2c" fill-opacity=".3" stroke="#e9c675" stroke-width="6"/>
+  <path d="M600 242 L600 1500" stroke="url(#gold)" stroke-width="8" opacity=".5"/>
+  <g fill="#bd8731" stroke="#f1d28b" stroke-width="7" opacity=".94">
+    <path d="M552 660 C474 631 388 559 292 529 C359 597 392 675 488 735 L557 710Z"/>
+    <path d="M648 660 C726 631 812 559 908 529 C841 597 808 675 712 735 L643 710Z"/>
+    <path d="M490 699 C408 671 330 661 250 680 C335 721 401 743 486 744Z"/>
+    <path d="M710 699 C792 671 870 661 950 680 C865 721 799 743 714 744Z"/>
+  </g>
+  <g fill="#f6d88d" stroke="#8d5b25" stroke-width="5">
+    <circle cx="600" cy="616" r="42"/>
+    <path d="M565 620 L520 651 L573 661 L600 699 L627 661 L680 651 L635 620Z"/>
+    <path d="M575 599 L541 568 L578 580Z"/><path d="M625 599 L659 568 L622 580Z"/>
+  </g>
+  <g stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity=".74"><path d="M360 420 L850 1340"/><path d="M840 420 L350 1340"/></g>
+  <g filter="url(#shadow)">
+    <path d="M430 790 L770 790 L726 1292 Q600 1390 474 1292Z" fill="url(#shield)" stroke="url(#gold)" stroke-width="16"/>
+    <path d="M468 822 Q600 752 732 822 Q694 868 600 868 Q506 868 468 822Z" fill="#7d1d39" stroke="#efd184" stroke-width="5"/>
+    <g fill="#f1d58d" stroke="#805124" stroke-width="4" transform="translate(600 1012)">
+      <path d="M-132 22 Q-75 -24 -22 9 Q22 -24 74 8 Q120 -7 143 35 Q103 51 68 43 Q36 81 0 52 Q-47 86 -74 49 Q-113 60 -132 22Z"/>
+      <circle cx="-66" cy="8" r="17"/><circle cx="66" cy="8" r="17"/><path d="M-7 -7 L20 48 L-5 72 L-31 48Z"/>
+    </g>
+    <path d="M600 870 L600 1278" stroke="#fff1b0" stroke-width="4" opacity=".72"/>
+  </g>
+  <g fill="url(#gold)" stroke="#5d391c" stroke-width="6">
+    <path d="M520 585 L548 458 L586 520 L600 414 L614 520 L652 458 L680 585Z"/>
+    <circle cx="548" cy="458" r="18" fill="#9d2343"/><circle cx="600" cy="414" r="18" fill="#173c4d"/><circle cx="652" cy="458" r="18" fill="#9d2343"/>
+    <path d="M506 574 Q600 536 694 574 L680 618 Q600 643 520 618Z"/>
+  </g>
+  <path d="M310 1433 Q600 1386 890 1433" fill="none" stroke="#f1d18a" stroke-width="6" opacity=".7"/>
+  <circle cx="600" cy="1512" r="9" fill="#f5d98e"/><circle cx="555" cy="1512" r="5" fill="#f5d98e" opacity=".7"/><circle cx="645" cy="1512" r="5" fill="#f5d98e" opacity=".7"/>
+</svg>
