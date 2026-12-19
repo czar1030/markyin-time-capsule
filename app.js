@@ -7,7 +7,10 @@ const promptSets = [
   ["现在最想奔向的方向是什么？", "为什么你愿意为这个方向继续投入？", "你希望未来回头看时，记得今天怎样的心气？", "面对不确定时，你想留下什么提醒？", "有没有一处空间或一段日常想被未来记住？"],
   ["此刻最想对十年后的自己说什么？", "这句话里，最想被未来理解的是什么？", "你希望未来的自己记住现在的哪种关系或感受？", "你想把哪一种温柔、坚持或清醒交给未来？", "如果未来打开这张卡，你希望先想起哪个瞬间？"]
 ];
-const state = { seconds: 180, timer: null, running: false, ended: false, promptSetIndex: Math.floor(Math.random() * promptSets.length), promptIndex: 1, answers: [], theme: "steady", themeLocked: false, visibility: "private" };
+const state = { seconds: 180, timer: null, running: false, ended: false, promptSetIndex: Math.floor(Math.random() * promptSets.length), promptIndex: 1, answers: [], theme: "steady", themeLocked: false, visibility: "private", serverSlug: "", accessToken: "", saving: false };
+const apiBase = window.location.protocol === "file:" || (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") && window.location.port !== "4173"
+  ? "http://127.0.0.1:4173"
+  : "";
 const themeCatalog = {
   career: { label: "向上生长", elements: "王冠 · 鹰翼 · 盾徽", keywords: ["事业", "工作", "职业", "学校", "大学", "考试", "考上", "成绩", "赚钱", "收入", "目标", "成功", "成就", "升职", "理想"] },
   joy: { label: "明亮日常", elements: "碰杯 · 啤酒 · 欢聚", keywords: ["开心", "快乐", "幸福", "轻松", "笑", "欢聚", "朋友", "热闹", "甜", "自由自在"] },
@@ -366,6 +369,10 @@ document.querySelector("#chatReset").addEventListener("click", () => {
   state.answers = [];
   state.themeLocked = false;
   state.visibility = "private";
+  state.serverSlug = "";
+  state.accessToken = "";
+  localStorage.removeItem("markyin-time-capsule");
+  updatePageUrl("");
   applyTheme("steady", { animate: false });
   timerToggle.disabled = false;
   timerToggle.innerHTML = '<i data-lucide="play"></i><span>开始记录</span>';
@@ -525,10 +532,57 @@ function showToast(message) {
 }
 
 document.querySelector("#copyUrl").addEventListener("click", async () => {
-  const url = document.querySelector("#pageUrl").textContent;
-  try { await navigator.clipboard.writeText(`https://${url}`); } catch { /* clipboard may be blocked in a local preview */ }
+  const pageUrl = document.querySelector("#pageUrl");
+  const url = pageUrl.dataset.fullUrl || `https://${pageUrl.textContent}`;
+  try { await navigator.clipboard.writeText(url); } catch { /* clipboard may be blocked in a local preview */ }
   showToast("页面地址已复制");
 });
+
+function capsuleApiUrl(path) {
+  return `${apiBase}${path}`;
+}
+
+function capsulePageUrl(slug) {
+  const origin = apiBase || window.location.origin;
+  return `${origin}/capsule/${encodeURIComponent(slug)}`;
+}
+
+function updatePageUrl(slug) {
+  const pageUrl = document.querySelector("#pageUrl");
+  if (!slug) {
+    pageUrl.textContent = "markyin.local/capsule/7F3K9A";
+    delete pageUrl.dataset.fullUrl;
+    return;
+  }
+  const fullUrl = capsulePageUrl(slug);
+  const parsed = new URL(fullUrl);
+  pageUrl.textContent = `${parsed.host}${parsed.pathname}`;
+  pageUrl.dataset.fullUrl = fullUrl;
+}
+
+function applySavedCapsule(payload, accessToken = "") {
+  if (!payload || typeof payload !== "object") return;
+  if (typeof payload.title === "string") letterTitle.value = payload.title;
+  if (typeof payload.body === "string") letterBody.value = payload.body;
+  const legacyThemeMap = { desk: "steady", tide: "joy", night: "explore", signal: "career", orbit: "explore" };
+  const savedTheme = legacyThemeMap[payload.theme] || payload.theme;
+  if (typeof savedTheme === "string" && themeCatalog[savedTheme]) {
+    state.themeLocked = true;
+    applyTheme(savedTheme, { animate: false });
+  }
+  if (payload.visibility === "public" || payload.visibility === "private") state.visibility = payload.visibility;
+  if (Array.isArray(payload.answers)) {
+    state.answers = payload.answers.filter((answer) => answer && typeof answer.text === "string");
+    state.promptIndex = Math.min(5, state.answers.length + 1);
+  }
+  if (typeof payload.slug === "string") state.serverSlug = payload.slug;
+  if (accessToken) state.accessToken = accessToken;
+  updatePageUrl(state.serverSlug);
+  updatePreview({ markDirty: false });
+  updateVisibilityUI();
+  saveStateText.textContent = state.visibility === "public" ? "已保存 · 可公开" : "已保存 · 仅本人可见";
+  document.querySelector(".state-dot").style.background = "#4f9a68";
+}
 
 function fillDialog() {
   document.querySelector("#dialogTitle").textContent = letterTitle.value.trim() || "给十年后的我";
@@ -540,35 +594,73 @@ document.querySelector("#previewPage").addEventListener("click", () => { fillDia
 document.querySelector("#closeDialog").addEventListener("click", () => pageDialog.close());
 document.querySelector("#dialogDone").addEventListener("click", () => pageDialog.close());
 
-saveCapsule.addEventListener("click", () => {
-  if (!confirmOwnership.checked) return;
-  const payload = { title: letterTitle.value.trim() || "给十年后的我", body: letterBody.value.trim(), theme: state.theme, savedAt: new Date().toISOString(), visibility: state.visibility };
-  localStorage.setItem("markyin-time-capsule", JSON.stringify(payload));
-  saveStateText.textContent = state.visibility === "public" ? "已保存 · 可公开" : "已保存 · 仅本人可见";
-  document.querySelector(".state-dot").style.background = "#4f9a68";
-  showToast(state.visibility === "public" ? "时间胶囊已保存，可公开访问" : "时间胶囊已保存，只对你可见");
-});
-
-function restoreSavedCapsule() {
-  const raw = localStorage.getItem("markyin-time-capsule");
-  if (!raw) return;
+saveCapsule.addEventListener("click", async () => {
+  if (!confirmOwnership.checked || state.saving) return;
+  state.saving = true;
+  saveCapsule.disabled = true;
+  saveStateText.textContent = "正在写入 SQLite";
+  const payload = {
+    title: letterTitle.value.trim() || "给十年后的我",
+    body: letterBody.value.trim(),
+    theme: state.theme,
+    visibility: state.visibility,
+    openDate: openDateLabel,
+    answers: state.answers,
+    slug: state.serverSlug || undefined
+  };
+  const headers = { "Content-Type": "application/json" };
+  if (state.accessToken) headers["X-Capsule-Token"] = state.accessToken;
   try {
-    const payload = JSON.parse(raw);
-    if (typeof payload.title === "string") letterTitle.value = payload.title;
-    if (typeof payload.body === "string") letterBody.value = payload.body;
-    const legacyThemeMap = { desk: "steady", tide: "joy", night: "explore", signal: "career", orbit: "explore" };
-    const savedTheme = legacyThemeMap[payload.theme] || payload.theme;
-    if (typeof savedTheme === "string" && themeCatalog[savedTheme]) {
-      state.themeLocked = true;
-      applyTheme(savedTheme, { animate: false });
-    }
-    if (payload.visibility === "public" || payload.visibility === "private") state.visibility = payload.visibility;
-    updatePreview({ markDirty: false });
-    updateVisibilityUI();
+    const response = await fetch(capsuleApiUrl("/api/capsules"), {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `服务器返回 ${response.status}`);
+    const capsule = result.capsule || {};
+    state.serverSlug = capsule.slug || state.serverSlug;
+    state.accessToken = result.accessToken || state.accessToken;
+    const stored = { ...payload, ...capsule, accessToken: state.accessToken, savedAt: capsule.updatedAt || new Date().toISOString() };
+    localStorage.setItem("markyin-time-capsule", JSON.stringify(stored));
+    updatePageUrl(state.serverSlug);
     saveStateText.textContent = state.visibility === "public" ? "已保存 · 可公开" : "已保存 · 仅本人可见";
     document.querySelector(".state-dot").style.background = "#4f9a68";
+    showToast(state.visibility === "public" ? "时间胶囊已写入 SQLite，可公开访问" : "时间胶囊已写入 SQLite，只对你可见");
+  } catch (error) {
+    saveStateText.textContent = "保存失败 · 服务未启动";
+    document.querySelector(".state-dot").style.background = "#b44b56";
+    showToast(`无法写入数据库：${error.message || "请先启动 python server.py"}`);
+  } finally {
+    state.saving = false;
+    saveCapsule.disabled = !confirmOwnership.checked;
+  }
+});
+
+async function restoreSavedCapsule() {
+  const raw = localStorage.getItem("markyin-time-capsule");
+  if (!raw) return;
+  let localPayload;
+  try {
+    localPayload = JSON.parse(raw);
+    applySavedCapsule(localPayload, localPayload.accessToken || "");
   } catch {
     // Ignore an incomplete local draft and keep the clean starter state.
+    return;
+  }
+  if (!localPayload.slug || !localPayload.accessToken) return;
+  try {
+    const response = await fetch(capsuleApiUrl(`/api/capsules/${encodeURIComponent(localPayload.slug)}`), {
+      headers: { "X-Capsule-Token": localPayload.accessToken }
+    });
+    if (!response.ok) return;
+    const result = await response.json();
+    if (result.capsule) {
+      applySavedCapsule(result.capsule, localPayload.accessToken);
+      localStorage.setItem("markyin-time-capsule", JSON.stringify({ ...localPayload, ...result.capsule, accessToken: localPayload.accessToken }));
+    }
+  } catch {
+    // Keep the local copy when the service is temporarily unavailable.
   }
 }
 

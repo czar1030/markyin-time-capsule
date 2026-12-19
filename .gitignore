@@ -6,3 +6,9 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+__pycache__/
+
+# Runtime SQLite files are created by server.py
+data/*.db
+data/*.db-shm
+data/*.db-wal
